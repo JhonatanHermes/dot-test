@@ -1,0 +1,7 @@
+Python é uma linguagem de programação de alto nível, interpretada e de propósito geral.
+Foi criada por Guido van Rossum e lançada em 1991.
+Python foca na legibilidade do código e produtividade.
+É amplamente usada em Ciência de Dados, IA e Desenvolvimento Web.
+FastAPI é um framework moderno para construir APIs com Python.
+FAISS é uma biblioteca para busca eficiente de similaridade.
+Embeddings transformam texto em vetores numéricos.
