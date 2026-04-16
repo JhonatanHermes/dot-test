@@ -4,15 +4,18 @@ from app.books.router import router as books_router
 from app.chat.router import router as chat_router
 from app.semantic_search.router import router as semantic_search_router
 
-# Create database tables
+# Inicializa as tabelas do banco de dados na subida da aplicação
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Library IA API")
+app = FastAPI(
+    title="Library IA API",
+    description="API para o desafio técnico: Livros, Chatbot IA e Busca Semântica.",
+)
 
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to Library IA API"}
+    return {"message": "Welcome to Library IA API. Check /docs for documentation."}
 
 
 app.include_router(books_router)

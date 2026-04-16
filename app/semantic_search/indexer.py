@@ -6,12 +6,24 @@ from typing import List
 
 
 class SemanticIndexer:
+    """
+    Componente responsável por transformar texto em vetores (embeddings)
+    e gerenciar o índice vetorial FAISS para buscas de similaridade.
+    """
+
     def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
+        # Carrega o modelo de Transformer para gerar embeddings localmente (CPU)
         self.model = SentenceTransformer(model_name)
         self.index = None
         self.documents = []
 
     def index_documents(self, docs: List[str]):
+        """
+        Processo de Indexação:
+        1. Converte lista de strings em matriz de vetores (Embeddings).
+        2. Inicializa o índice FAISS (IndexFlatL2 usa distância Euclidiana).
+        3. Adiciona os vetores ao índice para busca posterior.
+        """
         self.documents = docs
         embeddings = self.model.encode(docs)
         dimension = embeddings.shape[1]
@@ -19,6 +31,12 @@ class SemanticIndexer:
         self.index.add(np.array(embeddings).astype("float32"))
 
     def search(self, query: str, top_k: int = 3):
+        """
+        Processo de Busca:
+        1. Transforma a query do usuário em um vetor.
+        2. Busca no índice FAISS os 'top_k' vetores mais próximos.
+        3. Retorna o conteúdo original e o score de distância.
+        """
         if self.index is None:
             return []
 
@@ -36,6 +54,10 @@ class SemanticIndexer:
         return results
 
     def load_from_folder(self, folder_path: str):
+        """
+        Utilitário para carregar documentos de texto de um diretório,
+        facilitando a expansão da base de conhecimento.
+        """
         docs = []
         for filename in os.listdir(folder_path):
             if filename.endswith(".txt"):
