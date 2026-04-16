@@ -1,0 +1,16 @@
+from fastapi import FastAPI
+from app.core.database import engine, Base
+from app.books.router import router as books_router
+
+# Create database tables
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Library IA API")
+
+
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to Library IA API"}
+
+
+app.include_router(books_router)
