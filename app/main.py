@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from app.core.database import engine, Base
 from app.books.router import router as books_router
+from app.chat.router import router as chat_router
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -14,3 +15,4 @@ def read_root():
 
 
 app.include_router(books_router)
+app.include_router(chat_router)
