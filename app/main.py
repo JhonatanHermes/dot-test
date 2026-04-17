@@ -1,15 +1,21 @@
 from fastapi import FastAPI
-from app.core.database import engine, Base
+
 from app.books.router import router as books_router
 from app.chat.router import router as chat_router
+from app.core.database import Base, engine
 from app.semantic_search.router import router as semantic_search_router
 
-# Inicializa as tabelas do banco de dados na subida da aplicação
+# Inicializa as tabelas do banco de dados na subida da aplicacao.
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Library IA API",
-    description="API para o desafio técnico: Livros, Chatbot IA e Busca Semântica.",
+    description=(
+        "API desenvolvida para a prova de backend com foco em IA. "
+        "Inclui cadastro e consulta de livros em SQLite, chatbot com "
+        "LangChain/OpenAI para perguntas sobre Python e busca semantica "
+        "com embeddings e FAISS."
+    ),
 )
 
 
